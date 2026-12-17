@@ -60,7 +60,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 17px;
   background-color: var(--bg-dark);
   color: var(--text-main);
 }
@@ -69,6 +69,7 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-dark);
   color: var(--text-main);
+  font-size: 1.0625rem;
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.6;
@@ -3205,5 +3206,38 @@ body.scroll-all-mode .stage-section {
   .modal-box {
     max-height: calc(100vh - 16px) !important;
     width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-subtitle,
+  .hero-summary,
+  .project-desc,
+  .extra-desc,
+  .cert-summary,
+  .form-desc,
+  .c-val,
+  .footer-copy {
+    font-size: 1rem;
+  }
+
+  .dock-pill,
+  .ctrl-btn,
+  .form-group label,
+  .form-group input,
+  .form-group select,
+  .form-group textarea,
+  .btn-submit,
+  .btn-card-action {
+    font-size: 1rem;
+  }
+
+  .section-header,
+  .stage-wrapper,
+  .project-body,
+  .extra-card,
+  .contact-form-card,
+  .contact-info-card {
+    line-height: 1.65;
   }
 }

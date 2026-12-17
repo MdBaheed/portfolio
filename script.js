@@ -701,7 +701,24 @@ function handleContactSubmit(e) {
 
   if (!name || !email || !message) return;
 
-  showToast(`Thank you, ${name}! Your transmission has been sent.`);
+  const composedMessage =
+    `Hello Mohamed,\n\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Subject: ${subject}\n\n` +
+    `${message}`;
+
+  const whatsappUrl =
+    `https://wa.me/919962205509?text=${encodeURIComponent(composedMessage)}`;
+  const emailUrl =
+    `mailto:mohamedbaheed6@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    )}`;
+
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  window.location.href = emailUrl;
+
+  showToast(`Opening WhatsApp and email for ${name}.`);
   playUiTone("success");
   document.getElementById("contactForm").reset();
 }
