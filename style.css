@@ -2625,6 +2625,7 @@ body.scroll-all-mode .stage-section {
 @keyframes toastSlide {
   from { transform: translateX(50px); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
+}
 /* ================= STUDY SCHEDULER PROTOTYPE MODAL ================= */
 .modal-app-view {
   max-width: 1200px;
@@ -3054,5 +3055,155 @@ body.scroll-all-mode .stage-section {
   }
   .modal-actions button {
     width: 100%;
+  }
+}
+
+/* Mobile hardening: keep every stage and header element inside the viewport.
+   These rules override fixed-width desktop components at phone widths. */
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .header-inner,
+  .stage-wrapper,
+  .stages-viewport,
+  .stage-section,
+  .hero-layout,
+  .academic-highlight-grid,
+  .skills-universe-grid,
+  .projects-grid,
+  .extracurricular-grid,
+  .certificates-grid,
+  .contact-layout,
+  .calc-simulator-grid,
+  .game-badges-grid,
+  .hero-stats-strip,
+  .form-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .header-inner {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .stages-dock {
+    display: none !important;
+  }
+
+  .header-controls {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .header-controls .btn-cv-header,
+  .header-controls .btn-github {
+    display: none !important;
+  }
+
+  .mode-toggle-btn,
+  .icon-btn {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+  }
+
+  .mode-toggle-btn span,
+  .btn-cv-header span,
+  .btn-github span {
+    display: none !important;
+  }
+
+  .stage-wrapper {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .hero-layout,
+  .academic-highlight-grid,
+  .skills-universe-grid,
+  .projects-grid,
+  .extracurricular-grid,
+  .certificates-grid,
+  .contact-layout,
+  .calc-simulator-grid,
+  .game-badges-grid,
+  .hero-stats-strip,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .code-terminal-container,
+  .terminal-body,
+  .project-card,
+  .gpa-card,
+  .rank-card,
+  .skill-category-card,
+  .cert-card,
+  .extra-card,
+  .contact-info-card,
+  .contact-form-card,
+  .achievement-add-bar,
+  .mini-tool-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-layout {
+    min-height: auto !important;
+    text-align: center !important;
+  }
+
+  .hero-actions,
+  .social-actions,
+  .typing-role-container {
+    width: 100% !important;
+  }
+
+  .floating-badge {
+    max-width: 150px;
+  }
+
+  .stage-controller-bar {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    transform: none !important;
+  }
+
+  .stage-ctrl-inner {
+    justify-content: space-between !important;
+  }
+
+  .ctrl-info {
+    min-width: 64px !important;
+  }
+
+  .ctrl-current-title {
+    display: none !important;
+  }
+
+  .toast-container {
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  .modal-overlay {
+    padding: 8px !important;
+  }
+
+  .modal-box {
+    max-height: calc(100vh - 16px) !important;
+    width: 100% !important;
   }
 }
