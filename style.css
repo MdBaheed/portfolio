@@ -2726,6 +2726,12 @@ body.scroll-all-mode .stage-section {
     gap: 40px;
     text-align: center;
   }
+  .hero-layout {
+    min-height: auto;
+  }
+  .stage-wrapper {
+    padding-inline: 18px;
+  }
   .hero-badge-tag {
     margin: 0 auto 20px auto;
   }
@@ -2758,9 +2764,38 @@ body.scroll-all-mode .stage-section {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
   .header-inner {
     padding: 0 14px;
     gap: 8px;
+  }
+  .logo-brand {
+    gap: 8px;
+  }
+  .logo-symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .logo-name {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .header-controls {
+    gap: 6px;
+  }
+  .mode-toggle-btn {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+  .mode-toggle-btn span {
+    display: none;
   }
   .stages-dock {
     display: none; /* Hidden on tiny phones in header to prioritize brand & mode */
@@ -2778,16 +2813,64 @@ body.scroll-all-mode .stage-section {
     display: none;
   }
   .hero-title {
-    font-size: 2.3rem;
+    font-size: clamp(2rem, 10vw, 2.3rem);
+  }
+  .typing-role-container {
+    flex-wrap: wrap;
+  }
+  .hero-actions,
+  .social-actions {
+    width: 100%;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline,
+  .social-actions .btn-primary,
+  .social-actions .btn-outline {
+    flex: 1 1 180px;
+    justify-content: center;
+  }
+  .stages-viewport {
+    padding-top: calc(var(--header-height) + 8px);
+  }
+  .stage-wrapper {
+    padding: 24px 14px 100px;
+  }
+  .section-header {
+    margin-bottom: 32px;
   }
   .section-title {
-    font-size: 2rem;
+    font-size: clamp(1.75rem, 8vw, 2rem);
+  }
+  .section-subtitle {
+    font-size: 0.95rem;
   }
   .hero-stats-strip {
     grid-template-columns: repeat(2, 1fr);
   }
+  .stat-number {
+    font-size: 1.35rem;
+  }
   .code-terminal-container {
     max-width: 100%;
+  }
+  .terminal-body {
+    min-height: 260px;
+  }
+  .terminal-tabs {
+    max-width: 160px;
+  }
+  .project-card-header-icon,
+  .project-body {
+    padding-inline: 18px;
+  }
+  .project-image-box {
+    height: 180px;
+  }
+  .extra-card {
+    padding: 20px;
+  }
+  .game-badges-grid {
+    grid-template-columns: 1fr;
   }
   .floating-badge {
     padding: 6px 10px;
@@ -2820,6 +2903,12 @@ body.scroll-all-mode .stage-section {
   .calc-simulator-grid {
     grid-template-columns: 1fr;
   }
+  .vault-actions {
+    width: 100%;
+  }
+  .vault-actions button {
+    flex: 1;
+  }
   .achievement-add-bar {
     flex-direction: column;
     text-align: center;
@@ -2839,5 +2928,131 @@ body.scroll-all-mode .stage-section {
   }
   .ctrl-current-title {
     display: none;
+  }
+  .ctrl-info {
+    min-width: 64px;
+  }
+  .stage-ctrl-inner {
+    gap: 8px;
+  }
+  .portfolio-footer {
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .toast-container {
+    right: 12px;
+    left: 12px;
+    bottom: 82px;
+  }
+  .toast-msg {
+    width: 100%;
+  }
+  .modal-overlay {
+    padding: 10px;
+  }
+  .modal-box {
+    max-height: calc(100vh - 20px);
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding-inline: 10px;
+  }
+  .logo-symbol {
+    width: 36px;
+    height: 36px;
+  }
+  .logo-name {
+    max-width: 118px;
+    font-size: 0.9rem;
+  }
+  .btn-cv-header,
+  .btn-github,
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .hero-layout {
+    gap: 24px;
+  }
+  .hero-title {
+    font-size: 1.9rem;
+  }
+  .typing-role-container {
+    font-size: 1.05rem;
+  }
+  .hero-stats-strip {
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 14px 10px;
+  }
+  .stat-number {
+    font-size: 1.2rem;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+  }
+  .floating-badge {
+    display: none;
+  }
+  .gpa-card,
+  .rank-card,
+  .skill-category-card,
+  .cert-card,
+  .contact-info-card,
+  .contact-form-card {
+    padding: 18px;
+  }
+  .education-timeline,
+  .timeline-item {
+    padding-inline: 0;
+  }
+  .project-header-row,
+  .cert-top-row,
+  .cert-footer-row {
+    align-items: flex-start;
+  }
+  .domain-pill {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .extra-card {
+    flex-direction: column;
+  }
+  .extra-icon-box {
+    width: 46px;
+    height: 46px;
+  }
+  .contact-author {
+    align-items: flex-start;
+  }
+  .c-method-item {
+    align-items: flex-start;
+  }
+  .c-val {
+    overflow-wrap: anywhere;
+  }
+  .stage-controller-bar {
+    width: calc(100% - 16px);
+  }
+  .ctrl-btn {
+    min-height: 42px;
+  }
+  .ctrl-btn span {
+    display: none;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions button {
+    width: 100%;
   }
 }
